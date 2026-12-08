@@ -1,0 +1,196 @@
+/* Aqua Insight Editorial Fan Gallery
+   Plain CSS adaptation of the supplied implementation guide.
+   All selectors are scoped to .aqua-fan-gallery. */
+.aqua-fan-gallery {
+  --aqua-gold: #e4b254;
+  --aqua-ink: #143741;
+  --aqua-serif: "Cormorant Garamond", Georgia, serif;
+  --aqua-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 34px 0 42px;
+  background: transparent;
+  font-family: var(--aqua-sans);
+}
+.aqua-fan-gallery *,
+.aqua-fan-gallery *::before,
+.aqua-fan-gallery *::after { box-sizing: border-box; }
+
+.aqua-fan-gallery .aqua-fan-stage {
+  position: relative;
+  width: min(1120px, 94%);
+  min-height: 340px;
+  margin: 0 auto;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+}
+.aqua-fan-gallery .aqua-fan-card {
+  appearance: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 206px;
+  height: 294px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.aqua-fan-gallery .aqua-card-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 17px 16px 15px;
+  overflow: hidden;
+  border: 1px solid rgba(228,178,84,.38);
+  border-radius: 12px;
+  background: linear-gradient(165deg,#18424d 0%,#11313a 100%);
+  box-shadow: 0 16px 32px -10px rgba(13,35,42,.36),
+              0 4px 10px -2px rgba(13,35,42,.18),
+              inset 0 1px 0 rgba(255,255,255,.1);
+  transition: background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.aqua-fan-gallery .aqua-card-top-rule {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--aqua-gold);
+}
+.aqua-fan-gallery .aqua-card-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.aqua-fan-gallery .aqua-card-index {
+  color: var(--aqua-gold);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: .1em;
+}
+.aqua-fan-gallery .aqua-card-arrow {
+  color: rgba(255,255,255,.58);
+  font-size: 15px;
+  line-height: 1;
+  transition: color .2s ease,transform .2s ease;
+}
+.aqua-fan-gallery .aqua-card-bg-graphic {
+  position: absolute;
+  inset: 38px 0 34px;
+  color: rgba(124,198,204,.35);
+  pointer-events: none;
+}
+.aqua-fan-gallery .aqua-vector-bg { display:block;width:100%;height:100%; }
+.aqua-fan-gallery .aqua-card-content {
+  position: relative;
+  z-index: 1;
+  margin: auto 0;
+  text-align: left;
+}
+.aqua-fan-gallery .aqua-card-headline {
+  display: block;
+  color: #fff;
+  font-family: var(--aqua-serif);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  white-space: normal;
+}
+.aqua-fan-gallery .aqua-card-sub {
+  display: block;
+  margin-top: 8px;
+  color: var(--aqua-gold);
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.aqua-fan-gallery .aqua-card-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  color: rgba(232,241,242,.74);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.aqua-fan-gallery .aqua-card-footer i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--aqua-gold);
+}
+.aqua-fan-gallery .aqua-fan-card:hover .aqua-card-surface,
+.aqua-fan-gallery .aqua-fan-card[aria-current="true"] .aqua-card-surface {
+  background: linear-gradient(165deg,#1c4c59 0%,#143943 100%);
+  border-color: var(--aqua-gold);
+  box-shadow: 0 24px 42px -8px rgba(10,28,34,.48),0 0 0 1px rgba(228,178,84,.4);
+}
+.aqua-fan-gallery .aqua-fan-card:hover .aqua-card-arrow,
+.aqua-fan-gallery .aqua-fan-card[aria-current="true"] .aqua-card-arrow {
+  color: var(--aqua-gold);
+  transform: translate(1px,-1px);
+}
+.aqua-fan-gallery .aqua-fan-card:focus-visible .aqua-card-surface {
+  outline: 3px solid #e4b254;
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .aqua-fan-gallery { padding: 24px 0 30px; }
+  .aqua-fan-gallery .aqua-fan-stage {
+    width: 100%;
+    min-height: 0;
+    height: auto !important;
+    display: flex;
+    gap: 14px;
+    padding: 8px 5% 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #e4b254 transparent;
+    touch-action: pan-x pan-y;
+  }
+  .aqua-fan-gallery .aqua-fan-card {
+    position: relative;
+    inset: auto;
+    flex: 0 0 min(72vw,230px);
+    width: min(72vw,230px) !important;
+    height: auto !important;
+    aspect-ratio: .7;
+    transform: none !important;
+    opacity: 1 !important;
+    scroll-snap-align: center;
+  }
+  .aqua-fan-gallery .aqua-card-headline { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aqua-fan-gallery *,
+  .aqua-fan-gallery *::before,
+  .aqua-fan-gallery *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

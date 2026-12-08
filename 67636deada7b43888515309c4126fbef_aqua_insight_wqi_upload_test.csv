@@ -1,0 +1,4 @@
+sample_id,ph,ec,chloride,sulphate,hardness,calcium,magnesium,sodium
+AQUA101,7.1,420,95,75,145,38,19,28
+AQUA102,7.8,560,135,105,185,48,27,42
+AQUA103,6.9,390,85,68,130,34,17,24

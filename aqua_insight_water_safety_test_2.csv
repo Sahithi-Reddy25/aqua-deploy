@@ -1,0 +1,4 @@
+sample_id,aluminium,ammonia,arsenic,barium,cadmium,chloramine,chromium,copper,flouride,bacteria,viruses,lead,nitrates,nitrites,mercury,perchlorate,radium,selenium,silver,uranium
+SAFE_TEST101,0.02,0.3,0.001,0.05,0.0005,0.2,0.01,0.1,0.7,0,0,0.002,5.0,0.2,0.0001,2.0,0.001,0.01,0.005,0.002
+SAFE_TEST102,0.08,0.8,0.008,0.12,0.002,0.5,0.03,0.25,1.1,2,1,0.008,12.0,0.6,0.0005,5.0,0.003,0.03,0.01,0.006
+SAFE_TEST103,0.01,0.2,0.0005,0.03,0.0002,0.1,0.005,0.05,0.5,0,0,0.001,3.0,0.1,5e-05,1.0,0.0005,0.005,0.002,0.001

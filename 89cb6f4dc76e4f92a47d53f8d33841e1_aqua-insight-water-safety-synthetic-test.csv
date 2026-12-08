@@ -1,0 +1,2 @@
+sample_id,aluminium,ammonia,arsenic,barium,cadmium,chloramine,chromium,copper,flouride,bacteria,viruses,lead,nitrates,nitrites,mercury,perchlorate,radium,selenium,silver,uranium
+SYNTHETIC_SAFETY_TEST_001,0.05,0.1,0.001,0.1,0.001,1.0,0.01,0.1,0.5,0.1,0.01,0.001,5.0,0.1,0.0001,0.1,0.1,0.01,0.001,0.001

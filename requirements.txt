@@ -1,0 +1,11 @@
+
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+joblib
+mysql-connector-python
+python-dotenv
+python-multipart
+boto3
