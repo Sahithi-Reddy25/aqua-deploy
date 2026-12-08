@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from storage import upload_csv_to_storage, delete_storage_file
+
 load_dotenv()
 from pathlib import Path
 from datetime import date
@@ -28,17 +28,9 @@ from csv_handler import validate_csv
 
 app = FastAPI(title="Aqua Insight - Water Quality API")
 
-FRONTEND_ORIGINS = [
-    "http://localhost:5500",
-    "http://127.0.0.1:5500",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "https://YOUR-FRONTEND.vercel.app"
-]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=FRONTEND_ORIGINS,
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -50,11 +42,14 @@ app.add_middleware(
 # --------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent
-UPLOAD_DIR = BASE_DIR / "uploads"
+
+# Use /tmp on Vercel (Linux), local ./uploads on Windows
+if os.environ.get("VERCEL"):
+    UPLOAD_DIR = Path("/tmp/uploads")
+else:
+    UPLOAD_DIR = BASE_DIR / "uploads"
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-
-MODEL_VERSION = "aqua-insight-v1"
 
 
 # --------------------------------------------------
@@ -1630,8 +1625,9 @@ def upload_csv(
 
     connection = None
     cursor = None
-    storage_key = None
-    try:    
+    saved_path = None
+
+    try:
         # 4. Connect to MySQL
 
         connection = get_db_connection()
@@ -1661,20 +1657,20 @@ def upload_csv(
                 detail="Selected water plant was not found."
             )
 
-       # 6. Save original CSV to Tigris
+        # 6. Save original CSV
 
         original_filename = Path(file.filename).name
 
         unique_filename = (
-        f"{uuid.uuid4().hex}_{original_filename}"
-)
+            f"{uuid.uuid4().hex}_{original_filename}"
+        )
 
-        storage_key = f"uploads/{unique_filename}"
+        saved_path = UPLOAD_DIR / unique_filename
 
-        upload_csv_to_storage(
-            file.file,
-            storage_key
-)
+        file.file.seek(0)
+
+        with open(saved_path, "wb") as destination:
+            shutil.copyfileobj(file.file, destination)
 
         # 7. Create upload record
 
@@ -1695,7 +1691,7 @@ def upload_csv(
                 user_id,
                 plant_id,
                 original_filename,
-                storage_key,
+                str(saved_path),
                 assessment_type,
                 len(df),
                 "Processing"
@@ -1981,11 +1977,8 @@ def upload_csv(
         if connection:
             connection.rollback()
 
-        if storage_key:
-            try:
-                delete_storage_file(storage_key)
-            except Exception:
-                print("Warning: Could not delete CSV from Tigris.")
+        if saved_path and saved_path.exists():
+            saved_path.unlink()
 
         raise
 
@@ -1994,11 +1987,8 @@ def upload_csv(
         if connection:
             connection.rollback()
 
-        if storage_key:
-            try:
-                delete_storage_file(storage_key)
-            except Exception:
-                print("Warning: Could not delete CSV from Tigris.")
+        if saved_path and saved_path.exists():
+            saved_path.unlink()
 
         raise HTTPException(
             status_code=500,
